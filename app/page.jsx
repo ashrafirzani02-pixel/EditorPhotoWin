@@ -38,6 +38,8 @@ function filterFor(look, adjustments) {
 
 export default function Home() {
   const [file, setFile] = useState(null);
+  const [aiResultUrl, setAiResultUrl] = useState("");
+  const [aiBusy, setAiBusy] = useState(false);
   const [url, setUrl] = useState("");
   const [tool, setTool] = useState("Relight");
   const [look, setLook] = useState("Original");
@@ -84,6 +86,7 @@ export default function Home() {
       return;
     }
     setFile(nextFile);
+    setAiResultUrl("");
     setUrl(URL.createObjectURL(nextFile));
     setProjectName(nextFile.name.replace(/\.[^.]+$/, "") || "Untitled project");
     setLook("Original");
@@ -172,6 +175,42 @@ export default function Home() {
     ctx.globalAlpha = 1;
   }
 
+  async function generateAIRelight() {
+    if (!file) { notify("Unggah foto terlebih dahulu."); return; }
+    setAiBusy(true);
+    notify("Mengirim foto ke FLUX.2 Klein 4B...");
+    try {
+      const form = new FormData();
+      form.append("image", file, file.name || "photo.jpg");
+      const stylePrompts = {
+        "Original": "professionally relight this exact photograph with balanced natural studio lighting",
+        "Golden Hour": "warm cinematic golden hour lighting, soft sunlight, natural realistic skin tones",
+        "Film Flash": "premium direct on-camera editorial flash photography, crisp highlights, natural skin texture",
+        "Moody Low-Key": "moody low-key cinematic lighting, controlled shadows, preserve facial detail",
+        "Softbox Studio": "softbox studio portrait lighting, soft flattering light, even exposure",
+        "Editorial": "high-end fashion editorial lighting, refined contrast, realistic photographic finish",
+        "Cool Cinema": "cool cinematic lighting, subtle blue ambience, natural realistic skin tones",
+        "Warm Wedding": "romantic warm wedding photography lighting, soft highlights, elegant natural skin tones",
+      };
+      const prompt = `Edit the supplied photograph, do not create a new scene. ${stylePrompts[look] || stylePrompts.Original}. Preserve the same people, facial identity, face shape, expression, pose, clothing, objects, composition and background. Do not beautify or alter identity. Only improve lighting and photographic color. Photorealistic result.`;
+      form.append("prompt", prompt);
+      const response = await fetch("/api/ai/relight", { method: "POST", body: form });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "AI processing failed.");
+      const binary = atob(data.image);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const blob = new Blob([bytes], { type: data.mimeType || "image/png" });
+      setAiResultUrl(URL.createObjectURL(blob));
+      setCompare(false);
+      notify("Hasil AI Relight berhasil dibuat. Foto asli tetap tersimpan.");
+    } catch (error) {
+      notify(error.message || "AI Relight gagal diproses.");
+    } finally {
+      setAiBusy(false);
+    }
+  }
+
   function exportImage(format = "image/jpeg") {
     if (!url) {
       notify("Unggah foto terlebih dahulu.");
@@ -200,7 +239,7 @@ export default function Home() {
       }, format, format === "image/jpeg" ? 0.95 : undefined);
     };
     image.onerror = () => notify("Foto tidak dapat diproses untuk ekspor.");
-    image.src = url;
+    image.src = aiResultUrl || url;
   }
 
   function saveProject() {
@@ -233,7 +272,7 @@ export default function Home() {
       notify("Proyek berhasil disimpan. Simpan file .winphoto untuk melanjutkan edit.");
     };
     image.onerror = () => notify("Tidak dapat menyiapkan file proyek.");
-    image.src = url;
+    image.src = aiResultUrl || url;
   }
 
   function loadProject(projectFile) {
@@ -248,6 +287,7 @@ export default function Home() {
         const imageBlob = dataUrlToBlob(project.image);
         const restoredFile = new File([imageBlob], `${project.name || "winphoto"}.jpg`, { type: imageBlob.type });
         setFile(restoredFile);
+        setAiResultUrl("");
         setUrl(URL.createObjectURL(restoredFile));
         setProjectName(project.name || "Restored project");
         setLook(project.edits.look || "Original");
@@ -330,9 +370,9 @@ export default function Home() {
               <div className={dragging ? "canvas-stage drag-active" : "canvas-stage"}>
                 {url ? (
                   <div className="photo-wrap" style={{ transform: `scale(${zoom / 100})` }}>
-                    <img src={url} alt="Foto asli" className="photo-original" />
-                    {!compare && <img src={url} alt="Preview hasil edit" className="photo-edited" style={{ filter: currentFilter, opacity: strength / 100 }} />}
-                    <div className="photo-tag">{compare ? "ORIGINAL" : `PREVIEW · ${look.toUpperCase()}`}</div>
+                    <img src={compare ? url : (aiResultUrl || url)} alt={compare ? "Foto asli" : "Preview hasil edit"} className="photo-original" />
+                    {!compare && !aiResultUrl && <img src={url} alt="Preview hasil edit" className="photo-edited" style={{ filter: currentFilter, opacity: strength / 100 }} />}
+                    <div className="photo-tag">{compare ? "ORIGINAL" : aiResultUrl ? "AI RELIGHT RESULT" : `PREVIEW · ${look.toUpperCase()}`}</div>
                   </div>
                 ) : (
                   <button className="upload-card" onClick={() => input.current?.click()}>
@@ -364,7 +404,9 @@ export default function Home() {
                   ].map(([key, label, min, max]) => <div className="mini-adjust" key={key}><div><span>{label}</span><small>{adjustments[key] > 0 ? "+" : ""}{adjustments[key]}</small></div><input aria-label={label} type="range" min={min} max={max} value={adjustments[key]} onChange={(event) => changeAdjustment(key, event.target.value)} onPointerUp={commitAdjustment} onKeyUp={commitAdjustment} /></div>)}
                   <div className="panel-bottom">
                     <div className="secure-note">♧ <span><b>Original image protected</b><small>Editing is applied to a separate preview.</small></span><span className="switch on">●</span></div>
-                    <button className="apply-btn" onClick={() => url ? notify("Pengaturan diterapkan pada preview dan akan ikut saat ekspor.") : notify("Unggah foto terlebih dahulu.")}>✦ Apply adjustments</button>
+                    <button className="apply-btn" disabled={!file || aiBusy} onClick={generateAIRelight}>{aiBusy ? "◌ Processing AI..." : "✦ Generate AI Relight"}</button>
+                    <button className="outline-btn full-btn" onClick={() => { setAiResultUrl(""); notify("Preview AI dibersihkan; foto asli dipulihkan."); }}>Restore original</button>
+                    <small className="ai-caption">AI requires Cloudflare account credentials configured in Vercel.</small>
                   </div>
                 </>
               ) : tool === "Export" ? (
