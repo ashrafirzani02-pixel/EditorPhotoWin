@@ -222,7 +222,7 @@ export default function Home() {
       canvas.width = image.naturalWidth;
       canvas.height = image.naturalHeight;
       const ctx = canvas.getContext("2d");
-      renderEditedImage(image, ctx, canvas.width, canvas.height);
+      if (!aiResultUrl) renderEditedImage(image, ctx, canvas.width, canvas.height);
       const extension = format === "image/png" ? "png" : "jpg";
       canvas.toBlob((blob) => {
         if (!blob) {
@@ -259,7 +259,7 @@ export default function Home() {
         version: 1,
         name: projectName,
         image: canvas.toDataURL("image/jpeg", 0.88),
-        edits: { look, strength, adjustments },
+        edits: aiResultUrl ? { look: "Original", strength: 100, adjustments: initialAdjustments } : { look, strength, adjustments },
         savedAt: new Date().toISOString(),
       };
       const blob = new Blob([JSON.stringify(project)], { type: "application/json" });
