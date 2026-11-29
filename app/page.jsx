@@ -33,7 +33,7 @@ function filterFor(look, adjustments) {
   const warmFilter = warmth >= 0
     ? `sepia(${warmth / 250}) saturate(${1 + warmth / 180})`
     : `hue-rotate(${Math.abs(warmth) / 5}deg) saturate(${1 + Math.abs(warmth) / 220})`;
-  return `${preset} brightness(${brightness}) contrast(${contrast}) saturate(${saturation}) ${warmFilter}`;
+  return [preset === "none" ? "" : preset, `brightness(${brightness})`, `contrast(${contrast})`, `saturate(${saturation})`, warmFilter].filter(Boolean).join(" ");
 }
 
 export default function Home() {
