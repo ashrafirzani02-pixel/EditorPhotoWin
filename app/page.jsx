@@ -336,11 +336,24 @@ export default function Home() {
 
       <div className="shell">
         <aside className={mobileMenu ? "sidebar open" : "sidebar"}>
-          <div className="side-label">WORKSPACE</div>
-          {tools.map(([icon, name, id]) => (
-            <button key={id} className={tool === id ? "tool active" : "tool"} onClick={() => { setTool(id); setMobileMenu(false); }}>
-              <span className="tool-ic">{icon}</span>{name}{id === "Relight" && <em>NEW</em>}
-            </button>
+          {[
+            { label: "AI STUDIO", ids: ["Relight", "Retouch", "Face", "Makeup"] },
+            { label: "CREATIVE TOOLS", ids: ["Color", "Background", "Portrait", "Wedding", "Light", "Object", "Enhance"] },
+            { label: "OUTPUT", ids: ["Export"] },
+          ].map((group) => (
+            <div className="nav-group" key={group.label}>
+              <div className="side-label">{group.label}</div>
+              {tools.filter(([, , id]) => group.ids.includes(id)).map(([icon, name, id]) => (
+                <button
+                  key={id}
+                  aria-pressed={tool === id}
+                  className={tool === id ? "tool active" : "tool"}
+                  onClick={() => { setTool(id); setMobileMenu(false); }}
+                >
+                  <span className="tool-ic">{icon}</span><span className="tool-name">{name}</span>{id === "Relight" && <em>NEW</em>}
+                </button>
+              ))}
+            </div>
           ))}
           <div className="side-bottom">
             <div className="pro-card"><div className="pro-icon">✦</div><b>Winfotografi Pro</b><p>Professional editing tools in one studio.</p><button onClick={() => notify("Fitur AI Pro akan diaktifkan setelah integrasi mesin AI.")}>Explore Pro ↗</button></div>
