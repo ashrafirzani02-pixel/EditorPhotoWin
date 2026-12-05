@@ -44,8 +44,37 @@ const looks = [
   { name: "Pewter Monochrome", category: "Film", filter: "grayscale(1) contrast(1.08) brightness(1.04)", swatch: "linear-gradient(90deg,#24282b,#b7bec1,#f4f4f4)" },
   { name: "Aurora Prism", category: "Prism", filter: "hue-rotate(90deg) saturate(1.25) contrast(1.04)", swatch: "linear-gradient(90deg,#153c42,#8a5b9b,#e4d46d)" },
   { name: "Warm Wedding", category: "Wedding", filter: "sepia(.13) saturate(1.1) brightness(1.04)", swatch: "linear-gradient(90deg,#795638,#d6ad7b,#fff0d9)" },
+  { name: "Butterfly Rim Glow", category: "Studio", filter: "brightness(1.12) contrast(1.08) saturate(1.04)", swatch: "linear-gradient(90deg,#171a20,#b6a0c9,#fff1dc)" },
+  { name: "Rembrandt Portrait", category: "Studio", filter: "contrast(1.18) brightness(.96) saturate(.92)", swatch: "linear-gradient(90deg,#101113,#8c704c,#ead7b5)" },
+  { name: "Clamshell Beauty", category: "Studio", filter: "brightness(1.16) contrast(.91) saturate(.94)", swatch: "linear-gradient(90deg,#8b7770,#e5c9b5,#fff7ee)" },
+  { name: "Butterfly Softbox", category: "Studio", filter: "brightness(1.09) contrast(.96) saturate(1.02)", swatch: "linear-gradient(90deg,#5d5148,#d7c2a9,#fff5e6)" },
+  { name: "Split-Tone Teal Amber", category: "Color", filter: "hue-rotate(12deg) saturate(1.28) contrast(1.12)", swatch: "linear-gradient(90deg,#064b52,#b66a32,#f5d28b)" },
+  { name: "Arctic Blue Steel", category: "Color", filter: "hue-rotate(185deg) saturate(.82) contrast(1.16) brightness(.98)", swatch: "linear-gradient(90deg,#101e31,#668da8,#d8e5ed)" },
+  { name: "Tokyo Neon Nights", category: "Neon", filter: "hue-rotate(245deg) saturate(1.55) contrast(1.12)", swatch: "linear-gradient(90deg,#090d29,#b12c9a,#28d8d0)" },
+  { name: "Magenta Cyan Crosslight", category: "Neon", filter: "hue-rotate(205deg) saturate(1.45) contrast(1.12)", swatch: "linear-gradient(90deg,#092b43,#b52c80,#43e0d4)" },
+  { name: "Violet Dream Haze", category: "Atmosphere", filter: "hue-rotate(255deg) saturate(.88) brightness(1.12) contrast(.9)", swatch: "linear-gradient(90deg,#29223e,#9b83b8,#f0dff2)" },
+  { name: "Misty Morning", category: "Atmosphere", filter: "brightness(1.14) contrast(.84) saturate(.78)", swatch: "linear-gradient(90deg,#667b80,#b9c9c2,#f4eee1)" },
+  { name: "Dusty Sunbeams", category: "Atmosphere", filter: "sepia(.2) brightness(1.12) contrast(.91) saturate(.9)", swatch: "linear-gradient(90deg,#69513b,#c9a16c,#f5dfb5)" },
+  { name: "Candlelit Romance", category: "Wedding", filter: "sepia(.28) saturate(1.12) brightness(.96) contrast(1.08)", swatch: "linear-gradient(90deg,#30160e,#b66b32,#f8d49a)" },
+  { name: "Ivory Bridal Glow", category: "Wedding", filter: "brightness(1.16) contrast(.88) saturate(.82)", swatch: "linear-gradient(90deg,#9c8d7d,#e8ddca,#fffaf0)" },
+  { name: "Rosewood Editorial", category: "Wedding", filter: "sepia(.14) hue-rotate(-18deg) saturate(1.08) contrast(1.04)", swatch: "linear-gradient(90deg,#40242a,#a76b70,#f0d2c9)" },
+  { name: "Kodak Gold 200", category: "Film", filter: "sepia(.18) saturate(1.12) contrast(.96) brightness(1.04)", swatch: "linear-gradient(90deg,#5b5034,#c59b54,#f4dfad)" },
+  { name: "Fuji Nostalgia", category: "Film", filter: "hue-rotate(8deg) saturate(.82) contrast(.92) brightness(1.06)", swatch: "linear-gradient(90deg,#48594d,#b7a27f,#eee0c4)" },
+  { name: "Cinema 2383 Print", category: "Film", filter: "contrast(1.18) saturate(.9) brightness(.96) sepia(.06)", swatch: "linear-gradient(90deg,#111b24,#596d69,#d5b889)" },
+  { name: "Noir Silver Screen", category: "Monochrome", filter: "grayscale(1) contrast(1.32) brightness(.92)", swatch: "linear-gradient(90deg,#090a0b,#777d82,#f1f1ef)" },
+  { name: "Creamy Matte B&W", category: "Monochrome", filter: "grayscale(1) contrast(.88) brightness(1.12)", swatch: "linear-gradient(90deg,#555,#c7c7c3,#fff)" },
+  { name: "Infrared Dream", category: "Creative", filter: "hue-rotate(145deg) saturate(1.3) contrast(1.12)", swatch: "linear-gradient(90deg,#153d32,#b35d91,#f3d7df)" },
+  { name: "Prismatic Glass", category: "Creative", filter: "hue-rotate(35deg) saturate(1.22) brightness(1.08)", swatch: "linear-gradient(90deg,#1c5560,#8b76a8,#f3d9a4)" },
+  { name: "Solar Flare Gold", category: "Creative", filter: "sepia(.3) saturate(1.4) brightness(1.12) contrast(1.05)", swatch: "linear-gradient(90deg,#59250c,#e18b24,#fff0ad)" },
+  { name: "Deep Forest Film", category: "Nature", filter: "hue-rotate(28deg) saturate(.82) contrast(1.18) brightness(.94)", swatch: "linear-gradient(90deg,#10231b,#55745a,#d0c69b)" },
+  { name: "Oceanic Teal", category: "Nature", filter: "hue-rotate(165deg) saturate(.92) contrast(1.06)", swatch: "linear-gradient(90deg,#092d37,#438c8b,#d6e1d7)" },
+  { name: "Autumn Copper", category: "Nature", filter: "sepia(.24) saturate(1.2) contrast(1.06)", swatch: "linear-gradient(90deg,#3b2116,#b86632,#e9c18b)" },
+  { name: "Dreamy Motion Trail", category: "Motion", filter: "blur(.35px) brightness(1.08) contrast(1.04) saturate(.9)", swatch: "linear-gradient(90deg,#1b2632,#7b8ea2,#f2d8b6)" },
+  { name: "Ghosted Shutter", category: "Motion", filter: "contrast(1.08) brightness(1.03) saturate(.84)", swatch: "linear-gradient(90deg,#24242d,#8a8297,#e6d9d2)" },
+  { name: "Laser Edge Light", category: "Neon", filter: "hue-rotate(190deg) saturate(1.5) contrast(1.2)", swatch: "linear-gradient(90deg,#071b25,#0bb5a9,#d2f35a)" },
+  { name: "Champagne Prism Veil", category: "Prism", filter: "sepia(.16) saturate(1.18) brightness(1.14) contrast(.94)", swatch: "linear-gradient(90deg,#76603d,#e5c47b,#fff0e1)" },
 ];
-const presetCategories = ["All", "Motion", "Spotlight", "Film", "Prism", "Wedding"];
+const presetCategories = ["All", "Motion", "Spotlight", "Studio", "Film", "Monochrome", "Prism", "Color", "Neon", "Atmosphere", "Nature", "Creative", "Wedding"];
 
 const initialAdjustments = { exposure: 0, contrast: 0, warmth: 0, saturation: 0 };
 
