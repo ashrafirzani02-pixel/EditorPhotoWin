@@ -248,7 +248,8 @@ export default function Home() {
         "Cool Cinema": "cool cinematic lighting, subtle blue ambience, natural realistic skin tones",
         "Warm Wedding": "romantic warm wedding photography lighting, soft highlights, elegant natural skin tones",
       };
-      const prompt = `Edit the supplied photograph, do not create a new scene. ${stylePrompts[look] || stylePrompts.Original}. Preserve the same people, facial identity, face shape, expression, pose, clothing, objects, composition and background. Do not beautify or alter identity. Only improve lighting and photographic color. Photorealistic result.`;
+      const selectedTreatment = stylePrompts[look] || `apply a ${look} photographic lighting and color treatment with controlled highlights, natural skin tones and realistic shadow detail`;
+      const prompt = `Edit the supplied photograph, do not create a new scene. ${selectedTreatment}. Preserve the same people, facial identity, face shape, expression, pose, clothing, objects, composition and background. Do not beautify or alter identity. Only improve lighting and photographic color. Photorealistic result.`;
       form.append("prompt", prompt);
       const response = await fetch("/api/ai/relight", { method: "POST", body: form });
       const data = await response.json();
