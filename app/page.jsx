@@ -12,15 +12,40 @@ const tools = [
 ];
 
 const looks = [
-  { name: "Original", filter: "none" },
-  { name: "Golden Hour", filter: "sepia(.2) saturate(1.18) brightness(1.05)" },
-  { name: "Film Flash", filter: "contrast(1.16) saturate(.9) brightness(1.08)" },
-  { name: "Moody Low-Key", filter: "brightness(.78) contrast(1.22) saturate(.82)" },
-  { name: "Softbox Studio", filter: "brightness(1.1) contrast(.94) saturate(1.03)" },
-  { name: "Editorial", filter: "contrast(1.18) saturate(1.08)" },
-  { name: "Cool Cinema", filter: "hue-rotate(8deg) saturate(.82) contrast(1.06)" },
-  { name: "Warm Wedding", filter: "sepia(.13) saturate(1.1) brightness(1.04)" },
+  { name: "Original", category: "All", filter: "none", swatch: "linear-gradient(90deg,#d9d9d9,#fff)" },
+  { name: "Panning Veil Motion", category: "Motion", filter: "contrast(1.12) saturate(.78) blur(.25px)", swatch: "linear-gradient(90deg,#191919,#d8c49a)" },
+  { name: "Angled Spotlight", category: "Spotlight", filter: "contrast(1.2) brightness(1.08) saturate(1.08)", swatch: "linear-gradient(90deg,#17130d,#ffe5a6)" },
+  { name: "Silver-Gelatin B&W", category: "Film", filter: "grayscale(1) contrast(1.18)", swatch: "linear-gradient(90deg,#111,#f4f4f4)" },
+  { name: "Chiaroscuro Rim Light", category: "Spotlight", filter: "brightness(.78) contrast(1.34) saturate(.72)", swatch: "linear-gradient(90deg,#050505,#d6bd8a)" },
+  { name: "Diagonal Light Streak", category: "Prism", filter: "sepia(.18) saturate(1.35) contrast(1.12)", swatch: "linear-gradient(90deg,#26160e,#f2a13b,#fff0b0)" },
+  { name: "Velvet Story Script", category: "Wedding", filter: "sepia(.12) saturate(1.2) contrast(1.08)", swatch: "linear-gradient(90deg,#073b36,#a65a24,#f6d56b)" },
+  { name: "Elegance Sepia Slow-Shutter", category: "Film", filter: "sepia(.48) contrast(1.08) saturate(.82)", swatch: "linear-gradient(90deg,#28180d,#b36a2a,#ffe1a0)" },
+  { name: "Pure Veil Editorial", category: "Wedding", filter: "brightness(1.13) contrast(.9) saturate(.78)", swatch: "linear-gradient(90deg,#d6d6d6,#fff)" },
+  { name: "Golden Halo Ring", category: "Prism", filter: "sepia(.22) saturate(1.4) brightness(1.12)", swatch: "linear-gradient(90deg,#3a2108,#e99b25,#fff0a8)" },
+  { name: "Crimson Dual-Beam", category: "Spotlight", filter: "hue-rotate(-12deg) saturate(1.2) contrast(1.2)", swatch: "linear-gradient(90deg,#160707,#7e151d,#f0b7c4)" },
+  { name: "Prism Grid Refraction", category: "Prism", filter: "hue-rotate(24deg) saturate(1.4) contrast(1.08)", swatch: "linear-gradient(90deg,#075b64,#e05c28,#f2d747)" },
+  { name: "Starburst Veil Flash", category: "Prism", filter: "brightness(1.2) contrast(1.12) saturate(.85)", swatch: "linear-gradient(90deg,#090909,#f5e5a0)" },
+  { name: "Ethereal Emerald Drape", category: "Wedding", filter: "hue-rotate(72deg) saturate(.88) brightness(1.04)", swatch: "linear-gradient(90deg,#061e1b,#2e7868,#e4e8dc)" },
+  { name: "Flowing Silk Drape", category: "Wedding", filter: "brightness(1.1) contrast(.92) sepia(.1)", swatch: "linear-gradient(90deg,#7b693e,#f6df8b,#f9e6e8)" },
+  { name: "Direct Flash Editorial", category: "Spotlight", filter: "contrast(1.25) brightness(1.12) saturate(.92)", swatch: "linear-gradient(90deg,#171717,#fff)" },
+  { name: "Softbox Pearl Glow", category: "Spotlight", filter: "brightness(1.14) contrast(.9) saturate(.92)", swatch: "linear-gradient(90deg,#8b837b,#fff2df)" },
+  { name: "Moody Low-Key Noir", category: "Film", filter: "brightness(.72) contrast(1.3) saturate(.72)", swatch: "linear-gradient(90deg,#08090b,#6e7479)" },
+  { name: "Blue Hour Cinema", category: "Film", filter: "hue-rotate(178deg) saturate(.7) brightness(.92)", swatch: "linear-gradient(90deg,#07142b,#557b9c)" },
+  { name: "Amber Anamorphic", category: "Prism", filter: "sepia(.24) saturate(1.42) contrast(1.12)", swatch: "linear-gradient(90deg,#21150b,#d87923,#ffe0a1)" },
+  { name: "Rose Champagne", category: "Wedding", filter: "sepia(.12) hue-rotate(-12deg) saturate(1.15) brightness(1.06)", swatch: "linear-gradient(90deg,#69404a,#d7a18e,#fff0df)" },
+  { name: "Vintage Portra 400", category: "Film", filter: "sepia(.12) saturate(.86) contrast(.94) brightness(1.04)", swatch: "linear-gradient(90deg,#4a5143,#c39b70,#f1d9ad)" },
+  { name: "Motion Blur Dream", category: "Motion", filter: "contrast(1.04) saturate(.88) brightness(1.06)", swatch: "linear-gradient(90deg,#18212a,#7895a0,#e7e4d9)" },
+  { name: "Neon Split Light", category: "Spotlight", filter: "hue-rotate(225deg) saturate(1.45) contrast(1.15)", swatch: "linear-gradient(90deg,#081b27,#a22c83,#38d4c9)" },
+  { name: "Sunset Flare", category: "Prism", filter: "sepia(.25) saturate(1.35) brightness(1.1)", swatch: "linear-gradient(90deg,#642c1d,#f18a38,#ffe3a3)" },
+  { name: "Matte Fine-Art", category: "Film", filter: "contrast(.88) saturate(.78) brightness(1.07)", swatch: "linear-gradient(90deg,#4b5049,#b6a98f,#eee4d2)" },
+  { name: "Emerald Cinema", category: "Film", filter: "hue-rotate(42deg) saturate(.82) contrast(1.12)", swatch: "linear-gradient(90deg,#0d2421,#548277,#d1c7a2)" },
+  { name: "Buttercream Wedding", category: "Wedding", filter: "sepia(.16) saturate(.9) brightness(1.12) contrast(.94)", swatch: "linear-gradient(90deg,#a98c5e,#f1dfb9,#fff7e8)" },
+  { name: "Hard Sun Editorial", category: "Spotlight", filter: "contrast(1.28) brightness(1.12) saturate(1.05)", swatch: "linear-gradient(90deg,#5a3819,#e7b65c,#fff4d0)" },
+  { name: "Pewter Monochrome", category: "Film", filter: "grayscale(1) contrast(1.08) brightness(1.04)", swatch: "linear-gradient(90deg,#24282b,#b7bec1,#f4f4f4)" },
+  { name: "Aurora Prism", category: "Prism", filter: "hue-rotate(90deg) saturate(1.25) contrast(1.04)", swatch: "linear-gradient(90deg,#153c42,#8a5b9b,#e4d46d)" },
+  { name: "Warm Wedding", category: "Wedding", filter: "sepia(.13) saturate(1.1) brightness(1.04)", swatch: "linear-gradient(90deg,#795638,#d6ad7b,#fff0d9)" },
 ];
+const presetCategories = ["All", "Motion", "Spotlight", "Film", "Prism", "Wedding"];
 
 const initialAdjustments = { exposure: 0, contrast: 0, warmth: 0, saturation: 0 };
 
@@ -53,6 +78,8 @@ export default function Home() {
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [dragging, setDragging] = useState(false);
   const [projectName, setProjectName] = useState("Untitled project");
+  const [presetCategory, setPresetCategory] = useState("All");
+  const [presetSearch, setPresetSearch] = useState("");
   const input = useRef(null);
   const projectInput = useRef(null);
   const toastTimer = useRef(null);
@@ -400,9 +427,12 @@ export default function Home() {
               <div className="panel-title"><div><div className="eyebrow">ADJUSTMENT PANEL</div><h3>{tool === "Relight" ? "AI Relight" : tools.find((item) => item[2] === tool)?.[1] || "Editor Tools"}</h3></div><span className="spark">✦</span></div>
               {tool === "Relight" || tool === "Color" || tool === "Wedding" ? (
                 <>
-                  <div className="section-title">SIGNATURE PRESETS <span>8 LOOKS</span></div>
+                  <div className="preset-heading"><div><div className="section-title">SIGNATURE LIGHT PRESETS <span>{looks.length} EFFECTS</span></div><p>Eksplorasi karakter cahaya untuk hasil editorial yang berbeda.</p></div></div>
+                  <input className="preset-search" type="search" value={presetSearch} onChange={(event) => setPresetSearch(event.target.value)} placeholder="Cari efek pencahayaan..." aria-label="Cari preset" />
+                  <div className="preset-categories">{presetCategories.map((category) => <button key={category} className={presetCategory === category ? "active" : ""} onClick={() => setPresetCategory(category)}>{category}</button>)}</div>
                   <div className="preset-grid">
-                    {looks.map((item, index) => <button key={item.name} onClick={() => applyPreset(item.name)} className={look === item.name ? "preset active" : "preset"}><div className={`preset-thumb thumb${index}`}>{url && <img src={url} alt="" /> }<span>{["◌", "☀", "▧", "◐", "✧", "◈", "◍", "♡"][index]}</span></div><b>{item.name}</b></button>)}
+                    {looks.filter((item) => (presetCategory === "All" || item.category === presetCategory) && item.name.toLowerCase().includes(presetSearch.toLowerCase())).map((item, index) => <button key={item.name} onClick={() => applyPreset(item.name)} className={look === item.name ? "preset active" : "preset"}><div className="preset-swatch" style={{ background: item.swatch }} /><div className="preset-meta"><span>{String(looks.indexOf(item) + 1).padStart(2, "0")}</span><small>{item.category}</small></div><b>{item.name}</b></button>)}
+                    {!looks.some((item) => (presetCategory === "All" || item.category === presetCategory) && item.name.toLowerCase().includes(presetSearch.toLowerCase())) && <div className="preset-empty">Tidak ada preset yang cocok.</div>}
                   </div>
                   <div className="setting-row"><div><b>Effect intensity</b><span>Atur kekuatan preset</span></div><strong>{strength}%</strong></div>
                   <input className="range" type="range" min="0" max="100" value={strength} onChange={(event) => changeStrength(event.target.value)} onPointerUp={commitAdjustment} onKeyUp={commitAdjustment} />
