@@ -21,9 +21,10 @@ Import this repository into Vercel. Framework preset: Next.js. Build command: `n
 ## Current editor features
 - Responsive workspace for desktop and mobile
 - Drag-and-drop image upload (JPG, PNG, WEBP; up to 25 MB)
-- Eight editable preset looks: Original, Golden Hour, Film Flash, Moody Low-Key, Softbox Studio, Editorial, Cool Cinema and Warm Wedding
-- Effect intensity control
+- 61 editable cinematic and creative presets across Motion, Spotlight, Studio, Film, Monochrome, Prism, Color, Neon, Atmosphere, Nature, Creative and Wedding categories
+- Searchable preset library with category filters and effect intensity control
 - Exposure, contrast, warmth and saturation controls
+- New looks including Rembrandt Portrait, Clamshell Beauty, Tokyo Neon Nights, Kodak Gold 200, Cinema 2383 Print, Candlelit Romance, Infrared Dream and more
 - Original-versus-edit preview
 - Zoom controls
 - Undo and redo for committed edit steps
