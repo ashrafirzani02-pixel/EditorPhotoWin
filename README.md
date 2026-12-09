@@ -50,3 +50,15 @@ Add these variables in Vercel → Project Settings → Environment Variables, fo
 After adding or changing variables, redeploy the project. Do not commit real credentials to GitHub or share them in chat.
 
 The AI endpoint accepts one image (up to 10 MB) and a prompt. The current AI Relight control sends the original uploaded image and asks the model to preserve the same people, identity, expression, pose, clothing, objects and composition while changing lighting. Generative image models can still alter details; review results before using them professionally. This is not a guaranteed face-identity lock.
+
+
+## AI Relight lighting controls
+
+The AI Relight panel offers 14 lighting styles and independent controls for:
+- Intensity: Halus, Sedang, Kuat
+- White balance: Netral, Hangat, Dingin
+- Skin tone: Natural, Warm beige, Peach, Neutral
+- Shadow edge: Lembut, Natural, Tegas
+- Shadow pattern: Tanpa, Jendela, Krei, Daun
+
+The selected original upload is sent to the server-side Cloudflare endpoint. Keep the Cloudflare credentials in Vercel Environment Variables only. AI generation is generative and may not preserve every facial or scene detail perfectly; inspect results before client delivery.
