@@ -96,6 +96,12 @@ export default function Home() {
   const [aiBusy, setAiBusy] = useState(false);
   const [url, setUrl] = useState("");
   const [tool, setTool] = useState("Relight");
+  const [relightModel, setRelightModel] = useState("Softbox Studio");
+  const [relightIntensity, setRelightIntensity] = useState("Sedang");
+  const [whiteBalance, setWhiteBalance] = useState("Netral");
+  const [skinTone, setSkinTone] = useState("Natural");
+  const [shadowStyle, setShadowStyle] = useState("Lembut");
+  const [lightPattern, setLightPattern] = useState("Tanpa");
   const [look, setLook] = useState("Original");
   const [strength, setStrength] = useState(100);
   const [adjustments, setAdjustments] = useState(initialAdjustments);
@@ -234,22 +240,55 @@ export default function Home() {
   async function generateAIRelight() {
     if (!file) { notify("Unggah foto terlebih dahulu."); return; }
     setAiBusy(true);
-    notify("Mengirim foto ke FLUX.2 Klein 4B...");
+    notify(`Memproses ${relightModel} dengan FLUX.2 Klein 4B...`);
     try {
       const form = new FormData();
       form.append("image", file, file.name || "photo.jpg");
-      const stylePrompts = {
-        "Original": "professionally relight this exact photograph with balanced natural studio lighting",
-        "Golden Hour": "warm cinematic golden hour lighting, soft sunlight, natural realistic skin tones",
-        "Film Flash": "premium direct on-camera editorial flash photography, crisp highlights, natural skin texture",
-        "Moody Low-Key": "moody low-key cinematic lighting, controlled shadows, preserve facial detail",
-        "Softbox Studio": "softbox studio portrait lighting, soft flattering light, even exposure",
-        "Editorial": "high-end fashion editorial lighting, refined contrast, realistic photographic finish",
-        "Cool Cinema": "cool cinematic lighting, subtle blue ambience, natural realistic skin tones",
-        "Warm Wedding": "romantic warm wedding photography lighting, soft highlights, elegant natural skin tones",
+      const lightingLooks = {
+        "Direct Flash Editorial": "bright frontal on-camera editorial flash, crisp realistic highlights and defined but controlled shadows",
+        "Film Flash": "compact 35mm film-camera flash, softly lifted blacks, gentle film color and natural skin texture",
+        "Golden Hour": "low warm late-afternoon sunlight from the side, delicate golden rim light and long soft shadows",
+        "Softbox Studio": "large diffused studio softbox at 45 degrees with gentle fill, even flattering illumination and soft-edged shadows",
+        "Moody Low-Key": "cinematic low-key side lighting, deep but detailed shadows and restrained highlights",
+        "Hard Sun Editorial": "hard directional sunlight, crisp shadow edges, clean bright highlights and rich realistic color",
+        "Neon Gel": "stylized magenta and cyan gel cross-lighting with controlled colored highlights and preserved facial detail",
+        "Backlit Rim": "subtle backlight from behind and to one side, delicate rim on hair and shoulders with natural front exposure",
+        "Window Light": "soft directional daylight through a large window, gradual falloff and natural ambient fill",
+        "Beauty Clamshell": "beauty clamshell lighting with a soft key above camera and gentle lower fill, luminous even skin",
+        "Rembrandt Portrait": "classic Rembrandt side lighting with a soft triangular cheek highlight and controlled shadow detail",
+        "Butterfly Lighting": "centered beauty light from above camera, delicate butterfly shadow and balanced facial highlights",
+        "Rim + Fill": "subtle separation rim light with balanced soft frontal fill and realistic background exposure",
+        "Overcast Soft": "large overcast-sky diffusion, very soft shadows, neutral daylight and even skin illumination"
       };
-      const selectedTreatment = stylePrompts[look] || `apply a ${look} photographic lighting and color treatment with controlled highlights, natural skin tones and realistic shadow detail`;
-      const prompt = `Edit the supplied photograph, do not create a new scene. ${selectedTreatment}. Preserve the same people, facial identity, face shape, expression, pose, clothing, objects, composition and background. Do not beautify or alter identity. Only improve lighting and photographic color. Photorealistic result.`;
+      const intensityText = {
+        "Halus": "Use a subtle, restrained lighting change.",
+        "Sedang": "Use a clearly visible but natural lighting change.",
+        "Kuat": "Use a bold, pronounced lighting change without clipping highlights."
+      }[relightIntensity];
+      const balanceText = {
+        "Netral": "Set a neutral accurate white balance; whites should remain clean ivory-white without yellow or blue cast.",
+        "Hangat": "Set a gently warm white balance with restrained golden warmth, never orange.",
+        "Dingin": "Set a slightly cool clean white balance, never cyan."
+      }[whiteBalance];
+      const skinText = {
+        "Natural": "Preserve realistic individual skin complexion and undertones.",
+        "Warm beige": "Render skin in a natural warm beige range with subtle peach undertones, not yellow or orange.",
+        "Peach": "Use a soft natural peach undertone with realistic complexion and no excessive pink.",
+        "Neutral": "Keep skin undertones balanced and neutral, avoiding red, magenta or yellow casts."
+      }[skinTone];
+      const shadowText = shadowStyle === "Lembut"
+        ? "Keep shadow transitions soft and gradual."
+        : shadowStyle === "Tegas"
+          ? "Use crisp, defined shadow edges while retaining facial detail."
+          : "Keep shadows balanced and natural.";
+      const patternText = {
+        "Tanpa": "Do not add any patterned shadows.",
+        "Jendela": "Add a subtle realistic window-frame shadow pattern mainly to the background, never across eyes or facial features.",
+        "Krei": "Add delicate parallel blind shadows mainly to the background and clothing, never across eyes or facial features.",
+        "Daun": "Add subtle organic leaf shadows mainly to the background, never across eyes or facial features."
+      }[lightPattern];
+      const selectedTreatment = lightingLooks[relightModel] || lightingLooks["Softbox Studio"];
+      const prompt = `Edit the supplied photograph, do not create a new scene. Lighting style: ${selectedTreatment}. ${intensityText} ${balanceText} ${skinText} ${shadowText} ${patternText} Preserve the exact same people and facial identity, face shape, expression, gaze, pose, clothing, accessories, objects, decorations, camera angle, framing and background. Do not beautify, reshape faces, change makeup, replace objects or crop. Change only lighting, exposure and photographic color. Keep skin texture realistic, preserve highlight detail in white clothing, and avoid clipped whites. Photorealistic professional wedding and portrait photography.`;
       form.append("prompt", prompt);
       const response = await fetch("/api/ai/relight", { method: "POST", body: form });
       const data = await response.json();
@@ -457,7 +496,19 @@ export default function Home() {
               <div className="panel-title"><div><div className="eyebrow">ADJUSTMENT PANEL</div><h3>{tool === "Relight" ? "AI Relight" : tools.find((item) => item[2] === tool)?.[1] || "Editor Tools"}</h3></div><span className="spark">✦</span></div>
               {tool === "Relight" || tool === "Color" || tool === "Wedding" ? (
                 <>
-                  <div className="preset-heading"><div><div className="section-title">SIGNATURE LIGHT PRESETS <span>{looks.length} EFFECTS</span></div><p>Eksplorasi karakter cahaya untuk hasil editorial yang berbeda.</p></div></div>
+                  <div className="section-title">AI RELIGHT LIGHTING MODELS</div>
+                  <p className="ai-caption">Pilih karakter cahaya untuk proses AI, terpisah dari preset warna lokal.</p>
+                  <div className="preset-categories">
+                    {["Direct Flash Editorial", "Film Flash", "Golden Hour", "Softbox Studio", "Moody Low-Key", "Hard Sun Editorial", "Neon Gel", "Backlit Rim", "Window Light", "Beauty Clamshell", "Rembrandt Portrait", "Butterfly Lighting", "Rim + Fill", "Overcast Soft"].map((mode) => <button key={mode} className={relightModel === mode ? "active" : ""} onClick={() => setRelightModel(mode)}>{mode}</button>)}
+                  </div>
+                  <div className="section-title">RELIGHT CONTROLS</div>
+                  <div className="mini-adjust"><div><span>Intensity</span></div><select className="preset-search" value={relightIntensity} onChange={(event) => setRelightIntensity(event.target.value)}><option>Halus</option><option>Sedang</option><option>Kuat</option></select></div>
+                  <div className="mini-adjust"><div><span>White balance</span></div><select className="preset-search" value={whiteBalance} onChange={(event) => setWhiteBalance(event.target.value)}><option>Netral</option><option>Hangat</option><option>Dingin</option></select></div>
+                  <div className="mini-adjust"><div><span>Skin tone</span></div><select className="preset-search" value={skinTone} onChange={(event) => setSkinTone(event.target.value)}><option>Natural</option><option>Warm beige</option><option>Peach</option><option>Neutral</option></select></div>
+                  <div className="mini-adjust"><div><span>Shadow edge</span></div><select className="preset-search" value={shadowStyle} onChange={(event) => setShadowStyle(event.target.value)}><option>Lembut</option><option>Natural</option><option>Tegas</option></select></div>
+                  <div className="mini-adjust"><div><span>Shadow pattern</span></div><select className="preset-search" value={lightPattern} onChange={(event) => setLightPattern(event.target.value)}><option>Tanpa</option><option>Jendela</option><option>Krei</option><option>Daun</option></select></div>
+                  <div className="divider" />
+                  <div className="preset-heading"><div><div className="section-title">SIGNATURE COLOR PRESETS <span>{looks.length} EFFECTS</span></div><p>Eksplorasi karakter warna untuk hasil editorial yang berbeda.</p></div></div>
                   <input className="preset-search" type="search" value={presetSearch} onChange={(event) => setPresetSearch(event.target.value)} placeholder="Cari efek pencahayaan..." aria-label="Cari preset" />
                   <div className="preset-categories">{presetCategories.map((category) => <button key={category} className={presetCategory === category ? "active" : ""} onClick={() => setPresetCategory(category)}>{category}</button>)}</div>
                   <div className="preset-grid">
